@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Dashboard — Home</title>
+
+  <!--
+    Linking stylesheets:
+    - styles.css   = shared styles (navbar, buttons, etc.) — loaded FIRST
+    - home.css     = styles specific to this page only
+  -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ====================
+       The same navbar HTML is copied to every page.
+       common.js automatically highlights the active link.
+  ==================== -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">✦ Focus</a>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="tasks.html">Tasks</a></li>
+      <li><a href="notes.html">Notes</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== HOME PAGE CONTENT ==================== -->
+  <main class="home-page">
+
+    <!-- Hero card: clock + greeting -->
+    <div class="hero-card">
+      <p class="greeting-text" id="greeting-text">Good Morning ☀️</p>
+      <div class="live-clock" id="live-clock">00:00:00</div>
+      <p class="live-date"    id="live-date">Loading date…</p>
+    </div>
+
+    <!-- Quick stats pulled from localStorage by home.js -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-label">Tasks saved</p>
+        <p class="stat-value" id="stat-tasks">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Notes saved</p>
+        <p class="stat-value" id="stat-notes">0</p>
+      </div>
+    </div>
+
+    <!-- Quick navigation shortcuts -->
+    <p class="quick-links-title">Jump to</p>
+    <div class="quick-links">
+      <a href="tasks.html" class="quick-link">
+        <span class="ql-icon">📋</span> My Tasks
+      </a>
+      <a href="notes.html" class="quick-link">
+        <span class="ql-icon">📝</span> My Notes
+      </a>
+    </div>
+
+  </main>
+
+  <!--
+    Scripts are loaded at the BOTTOM of <body> so the HTML
+    elements above already exist when the JS runs.
+
+    - common.js   loads first  (provides escapeHTML & highlightActiveNav)
+    - home.js     loads second (uses the functions from common.js)
+  -->
+  <script src="common.js"></script>
+  <script src="home.js"></script>
+
+</body>
+</html>

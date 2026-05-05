@@ -1,0 +1,159 @@
+/* =====================================================
+   notes.css — Styles for notes.html
+   ===================================================== */
+
+/* ----- Page wrapper ----- */
+.notes-page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 52px 28px 60px;
+}
+
+/* ----- Page heading ----- */
+.page-title {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  color: var(--clr-text);
+  margin-bottom: 4px;
+}
+.page-subtitle {
+  font-size: .9rem;
+  color: var(--clr-muted);
+  margin-bottom: 36px;
+}
+
+/* =====================================================
+   ADD NOTE AREA
+   ===================================================== */
+.add-note-box {
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.note-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  color: var(--clr-text);
+  resize: none;
+  min-height: 90px;
+  line-height: 1.7;
+}
+.note-textarea::placeholder { color: var(--clr-muted); }
+
+.add-note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--clr-border);
+}
+
+.char-count {
+  font-size: .78rem;
+  color: var(--clr-muted);
+}
+
+/* =====================================================
+   NOTES GRID
+   ===================================================== */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+/* Individual note card */
+.note-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: cardEnter .32s ease both;
+  word-break: break-word;
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: scale(.92) translateY(12px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+.note-card:hover {
+  transform: translateY(-5px) rotate(.3deg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* "Removing" state — triggered by JS */
+.note-card.removing {
+  opacity: 0;
+  transform: scale(.8);
+  transition: all .28s ease;
+}
+
+/* Coloured accent stripe at top — cycles through 4 colours */
+.note-card:nth-child(4n+1) { border-top: 3px solid var(--clr-accent); }
+.note-card:nth-child(4n+2) { border-top: 3px solid var(--clr-accent2); }
+.note-card:nth-child(4n+3) { border-top: 3px solid #8b7ac0; }
+.note-card:nth-child(4n+4) { border-top: 3px solid #c9a14a; }
+
+/* Note body text */
+.note-body {
+  font-size: .9rem;
+  line-height: 1.7;
+  color: var(--clr-text);
+  white-space: pre-wrap;
+  flex: 1;
+}
+
+/* Card footer */
+.note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--clr-border);
+}
+
+.note-date {
+  font-size: .74rem;
+  color: var(--clr-muted);
+}
+
+/* Delete button */
+.note-delete-btn {
+  background: none;
+  border: none;
+  font-size: .95rem;
+  cursor: pointer;
+  color: var(--clr-muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: color var(--transition), background var(--transition);
+}
+.note-delete-btn:hover {
+  color: #e05252;
+  background: #ffeaea;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 580px) {
+  .notes-page { padding: 36px 16px 48px; }
+  .notes-grid { grid-template-columns: 1fr; }
+}

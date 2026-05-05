@@ -1,0 +1,184 @@
+/* =====================================================
+   tasks.css — Styles for tasks.html
+   ===================================================== */
+
+/* ----- Page wrapper ----- */
+.tasks-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 52px 28px 60px;
+}
+
+/* ----- Page heading ----- */
+.page-title {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  color: var(--clr-text);
+  margin-bottom: 4px;
+}
+.page-subtitle {
+  font-size: .9rem;
+  color: var(--clr-muted);
+  margin-bottom: 36px;
+}
+
+/* =====================================================
+   ADD TASK ROW
+   ===================================================== */
+.add-task-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+/* Input takes all available space */
+.add-task-row .input-field { flex: 1; }
+
+/* =====================================================
+   PROGRESS BAR (shows % complete)
+   ===================================================== */
+.progress-wrap {
+  margin-bottom: 26px;
+  animation: fadeSlideUp .4s ease both;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: .78rem;
+  color: var(--clr-muted);
+  margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+  height: 6px;
+  background: var(--clr-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent2));
+  border-radius: 6px;
+  width: 0%;                         /* updated via JS */
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   TASK LIST
+   ===================================================== */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Individual task item */
+.task-item {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: taskEnter .3s ease both;
+}
+
+@keyframes taskEnter {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.task-item:hover {
+  transform: translateX(5px);
+  box-shadow: var(--shadow-md);
+}
+
+/* "Removing" state — triggered by JS before splicing from array */
+.task-item.removing {
+  opacity: 0;
+  transform: translateX(40px);
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+  overflow: hidden;
+  transition: all .28s ease;
+}
+
+/* ----- Custom checkbox ----- */
+.task-checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--clr-border);
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: background var(--transition), border-color var(--transition);
+}
+.task-checkbox:checked {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+}
+.task-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+/* Task label text */
+.task-text {
+  flex: 1;
+  font-size: .93rem;
+  transition: color var(--transition), text-decoration var(--transition);
+}
+
+/* Completed task — strikethrough + faded */
+.task-item.done .task-text {
+  text-decoration: line-through;
+  color: var(--clr-muted);
+  opacity: .6;
+}
+
+/* Delete button */
+.task-delete-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--clr-muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color var(--transition), background var(--transition);
+}
+.task-delete-btn:hover {
+  color: #e05252;
+  background: #ffeaea;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 580px) {
+  .tasks-page { padding: 36px 16px 48px; }
+  .add-task-row { flex-direction: column; }
+  .add-task-row .btn { width: 100%; justify-content: center; }
+}

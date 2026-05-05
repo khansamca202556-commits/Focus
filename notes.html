@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Dashboard — Notes</title>
+
+  <!-- Shared styles first, then page-specific -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="notes.css" />
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">✦ Focus</a>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="tasks.html">Tasks</a></li>
+      <li><a href="notes.html">Notes</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== NOTES PAGE CONTENT ==================== -->
+  <main class="notes-page">
+
+    <h1 class="page-title">My Notes</h1>
+    <p class="page-subtitle">Capture ideas, thoughts, anything on your mind.</p>
+
+    <!-- Add note box -->
+    <div class="add-note-box">
+      <!--
+        A <textarea> is used instead of <input> because notes
+        can be multiple lines long.
+
+        oninput fires every time the user types, updating the character count.
+        maxlength stops input at 500 characters.
+      -->
+      <textarea
+        id="note-textarea"
+        class="note-textarea"
+        placeholder="Write a note… (Ctrl + Enter to save)"
+        maxlength="500"
+        oninput="updateCharCount()"
+        rows="4"
+      ></textarea>
+
+      <div class="add-note-footer">
+        <!-- Character counter — updated by updateCharCount() in notes.js -->
+        <span class="char-count" id="char-count">500 characters left</span>
+
+        <button class="btn btn-primary" onclick="addNote()">+ Save Note</button>
+      </div>
+    </div>
+
+    <!-- Notes grid — populated by renderNotes() in notes.js -->
+    <div class="notes-grid" id="notes-grid"></div>
+
+  </main>
+
+  <!-- Scripts: common.js must come before notes.js -->
+  <script src="common.js"></script>
+  <script src="notes.js"></script>
+
+</body>
+</html>

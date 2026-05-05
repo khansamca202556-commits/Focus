@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Dashboard — Tasks</title>
+
+  <!-- Shared styles first, then page-specific -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="tasks.css" />
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">✦ Focus</a>
+
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="tasks.html">Tasks</a></li>
+      <li><a href="notes.html">Notes</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== TASKS PAGE CONTENT ==================== -->
+  <main class="tasks-page">
+
+    <h1 class="page-title">My Tasks</h1>
+    <p class="page-subtitle">Stay on top of what matters today.</p>
+
+    <!-- Add task input row -->
+    <div class="add-task-row">
+      <!--
+        id="task-input" lets tasks.js find this element.
+        maxlength limits how much the user can type.
+        placeholder shows hint text when the field is empty.
+      -->
+      <input
+        type="text"
+        id="task-input"
+        class="input-field"
+        placeholder="What do you need to do?"
+        maxlength="140"
+        autocomplete="off"
+      />
+      <!-- onclick calls the addTask() function in tasks.js -->
+      <button class="btn btn-primary" onclick="addTask()">+ Add Task</button>
+    </div>
+
+    <!-- Progress bar — filled dynamically by tasks.js -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <!-- This span is updated by updateProgress() in tasks.js -->
+        <span id="progress-label">0 of 0 done</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Task list — populated by renderTasks() in tasks.js -->
+    <ul class="task-list" id="task-list"></ul>
+
+  </main>
+
+  <!-- Scripts: common.js must come before tasks.js -->
+  <script src="common.js"></script>
+  <script src="tasks.js"></script>
+
+</body>
+</html>
