@@ -32,12 +32,23 @@ function updateClock() {
   document.getElementById('live-date').textContent = dateStr;
 
   /* --- Dynamic greeting based on hour --- */
-  const hour = now.getHours();
-  let greeting = 'Good Morning ☀️';
-  if (hour >= 12 && hour < 17) greeting = 'Good Afternoon 🌤️';
-  else if (hour >= 17)         greeting = 'Good Evening 🌙';
-  document.getElementById('greeting-text').textContent = greeting;
+const hour = now.getHours();
+let greeting = '';
+
+if (hour >= 5 && hour < 12) {
+    greeting = 'Good Morning 🌞';
 }
+else if (hour >= 12 && hour < 17) {
+    greeting = 'Good Afternoon ☀️';
+}
+else if (hour >= 17 && hour < 21) {
+    greeting = 'Good Evening 🌙';
+}
+else {
+    greeting = 'Good Night 🌌';
+}
+
+document.getElementById('greeting-text').textContent = greeting;
 
 // Run immediately so the clock shows at once (no 1-second blank delay)
 updateClock();
