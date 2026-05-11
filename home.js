@@ -49,7 +49,7 @@ else {
 }
 
 document.getElementById('greeting-text').textContent = greeting;
-
+}
 // Run immediately so the clock shows at once (no 1-second blank delay)
 updateClock();
 
